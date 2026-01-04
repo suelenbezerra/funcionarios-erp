@@ -1,0 +1,26 @@
+{% extends "website/_layouts/base.html" %}
+
+{% block title %}Página Inicial{% endblock %}
+
+{% block conteudo %}
+    <div>
+        <div>
+            <div>
+                <h5>Exclusão de Funcionário</h5>
+                <p>Você tem certeza que quer excluir o funcionário <b>{{ funcionario.nome }}</b>?</p>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <hr/>
+                    <div>
+                        <a href="{% url 'website:index' %}">
+                            Cancelar
+                        </a>
+                        <button>Excluir</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

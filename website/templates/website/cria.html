@@ -1,0 +1,54 @@
+{% extends "website/_layouts/base.html" %}
+
+{% load widget_tweaks %}
+
+{% block title %}Cadastro de Funcionários{% endblock %}
+
+{% block conteudo %}
+    <div>
+        <div>
+            <div>
+                <div>
+                    <div>
+                        <h5>Cadastro de Funcionário</h5>
+                        <p>Complete o formulário abaixo para cadastrar um novo <code>Funcionário</code>.</p>
+                        <form method="post">
+                            {% csrf_token %}
+                            <div>
+                                <span>Nome</span>
+                                {% render_field form.nome %}
+                            </div>
+                            <div>
+                                <span>Sobrenome</span>
+                                {% render_field form.sobrenome %}
+                            </div>
+
+                            <!-- CPF -->
+                            <div>
+                                <span>CPF</span>
+                                {% render_field form.cpf %}
+                            </div>
+
+                            <!-- Tempo de Serviço -->
+                            <div>
+                                <span>Tempo de Serviço</span>
+                                {% render_field form.tempo_de_servico %}
+                            </div>
+
+                            <!-- Remuneração -->
+                            <div>
+                                <span>Remuneração</span>
+                                {% render_field form.remuneracao %}
+                            </div>
+                            <hr>
+                            <div>
+                                <a href="{% url 'website:index' %}">Voltar</a>
+                                <button>Enviar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
